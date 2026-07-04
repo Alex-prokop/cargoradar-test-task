@@ -20,6 +20,7 @@ import ListPoints from '../../components/ListPoints/ListPoints';
 import InfoAskWindow from '../../components/Modal/InfoAskWindow';
 import { HeaderTitleComponentNoBg } from '../../components/Headers/HeaderTitleComponentNoBg';
 import { DefaultBtnOutline } from '../../components/Buttons/DefaultBtnOutline';
+import { DropDownListCustom } from '../../components/DropDownListCustom';
 
 //functions && features && slice
 import { askResetTender, height, promptSuccCrTend, width } from '../../util/helperConst';
@@ -32,6 +33,15 @@ import { compressImages, getUrlUploadImage } from '../../util/uploadFilesHelper'
 import { uploadImages } from '../../store/features/Upload/uploadfiles';
 import { post } from '../../store/features/api/user-api';
 import { setUserFormDataFromDB } from '../../store/features/api/userInfoForms';
+
+const TRANSPORT_TYPES = [
+  {title: 'Тент'},
+  {title: 'Рефрижератор'},
+  {title: 'Изотерм'},
+  {title: 'Бортовой'},
+  {title: 'Контейнер'},
+  {title: 'Самосвал'},
+]
 
 const CreateTenderScreen = ({route,navigation}) => {
   console.log('\x1b[34m%s %s\x1b[0m \x1b[34m%s', 'screens > CreateTender > CreateTenderScreen.js', 'route:',route);
@@ -47,6 +57,7 @@ const CreateTenderScreen = ({route,navigation}) => {
   // console.log('userProfile', userProfile)
   const [title, setTitle] = useState('')
   const [description, setDiscription] = useState('')
+  const [transportType, setTransportType] = useState(null)
   const [sum, setSum] = useState(0)
   const [sumWeight, setSumWeight] = useState(0)
   const [isOpenList, setIsOpenList] = useState(false)
@@ -92,6 +103,10 @@ const CreateTenderScreen = ({route,navigation}) => {
       dispatch(setInfoTender({type: flag, data: ''}))
       flag==='title' ? setTitle('') : setDiscription('')
     }
+  }
+
+  const setValueTransportType = (item) => {
+    setTransportType(item.title)
   }
 
   const handleEditPoint = (item,index,point) => {
@@ -716,10 +731,22 @@ const CreateTenderScreen = ({route,navigation}) => {
 
                       </View>
                     </View>
-                        
+
+                    <View style={[styles.whiteComponent,mainstyles.shadowPr10,{marginTop: 20,marginBottom: 20,paddingHorizontal: 15,paddingVertical: 12}]}>
+                      <DropDownListCustom
+                        text={'Тип транспорта'}
+                        data={TRANSPORT_TYPES}
+                        value={transportType}
+                        setValue={setValueTransportType}
+                        stylesContainer={styles.dropContainer}
+                        baseStylesValue={styles.dropValue}
+                        stylesItems={styles.dropItem}
+                      />
+                    </View>
+
                     <View style={[styles.whiteComponent,mainstyles.shadowPr10,styles.titleSection,]}>
                       <View style={styles.titleDisct}>
-                        <TextInput 
+                        <TextInput
                           ref={discrRef}
                           blurOnSubmit={true}
                           style={[mainstyles.text14R,styles.desctInput,Platform.OS==='ios' ? {minHeight: 120}:null]}
@@ -809,6 +836,16 @@ const styles = StyleSheet.create({
     height: height,
     backgroundColor: '#fff',
     justifyContent: 'flex-end'
+  },
+  dropContainer: {
+  },
+  dropValue: {
+    borderBottomColor: THEME.GREY400,
+    borderBottomWidth: 1,
+    paddingLeft: 15
+  },
+  dropItem: {
+    paddingLeft: 15
   },
   topBar: {
     // backgroundColor: 'pink',
